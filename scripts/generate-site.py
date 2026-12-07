@@ -101,6 +101,11 @@ CATEGORIES: dict[str, tuple[str, str]] = {
         "Skills for shipping — game jams, fast prototyping, and publishing to Steam "
         "or itch.io.",
     ),
+    "cocos": (
+        "Cocos Creator Agent Skills",
+        "Skills for Cocos Creator 3.8 — TypeScript components, nodes and scenes, UI, "
+        "animation, Physics2D, and building for web, mobile and mini-game channels.",
+    ),
 }
 
 # Category slug -> (display label, kind, short phrase for visitors).
@@ -114,6 +119,7 @@ CATEGORY_META: dict[str, tuple[str, str, str]] = {
     "disciplines": ("Any engine", "discipline", "AI, saves, shaders, camera, audio and game feel"),
     "genres": ("Genres", "genre", "platformers, roguelikes, RPGs, tower defense and more"),
     "workflows": ("Workflows", "workflow", "game jams, prototypes, Steam and itch.io"),
+    "cocos": ("Cocos Creator", "engine", "TypeScript, scenes, UI, animation, Physics2D and builds"),
 }
 
 # Engines: (name, version or "", detection signal, category slug, skill-name prefix).
@@ -1530,12 +1536,16 @@ def copy_assets(out: Path) -> None:
     assets = out / "assets"
     (assets / "fonts").mkdir(parents=True, exist_ok=True)
     (assets / "art").mkdir(parents=True, exist_ok=True)
-    for f in sorted((SITE_SRC / "art").iterdir()):
-        if f.is_file():
-            shutil.copyfile(f, assets / "art" / f.name)
-    for f in sorted((SITE_SRC / "fonts").iterdir()):
-        if f.is_file():
-            shutil.copyfile(f, assets / "fonts" / f.name)
+    art_src = SITE_SRC / "art"
+    if art_src.is_dir():
+        for f in sorted(art_src.iterdir()):
+            if f.is_file():
+                shutil.copyfile(f, assets / "art" / f.name)
+    fonts_src = SITE_SRC / "fonts"
+    if fonts_src.is_dir():
+        for f in sorted(fonts_src.iterdir()):
+            if f.is_file():
+                shutil.copyfile(f, assets / "fonts" / f.name)
     og = SITE_SRC / "og.jpg"  # docs/assets banner, resized to 1200x800 for link previews
     if og.is_file():
         shutil.copyfile(og, assets / "og.jpg")
