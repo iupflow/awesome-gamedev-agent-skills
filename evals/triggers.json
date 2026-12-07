@@ -214,6 +214,42 @@
     "notes": "near-miss for game-ai. near-miss: pathfinding words, but Unity NavMesh API"
   },
   {
+    "id": "game-art-direction.s1",
+    "prompt": "our game's art looks inconsistent, every screen feels like a different game. how do i lock a visual style before we make more assets: shape language, color roles, value structure, that kind of system",
+    "expected": [
+      "game-art-direction"
+    ],
+    "kind": "should",
+    "notes": "should-trigger game-art-direction. locking a per-game visual system"
+  },
+  {
+    "id": "game-art-direction.s2",
+    "prompt": "帮我拆解一下这个参考游戏的美术风格：它的配色分工、形状语言和光影是怎么定的，我想照着给自己的游戏定一套视觉规范",
+    "expected": [
+      "game-art-direction"
+    ],
+    "kind": "should",
+    "notes": "should-trigger game-art-direction. reference teardown, in Chinese like the skill description"
+  },
+  {
+    "id": "game-art-direction.s3",
+    "prompt": "reviewing screenshots of my game against our art direction: the new ice level drifts from the warm palette and chunky silhouettes of the earlier levels. how do i check new assets for consistency before they go in",
+    "expected": [
+      "game-art-direction"
+    ],
+    "kind": "should",
+    "notes": "should-trigger game-art-direction. screenshot review loop and anti-drift check"
+  },
+  {
+    "id": "game-art-direction.nm",
+    "prompt": "need to actually produce a family of 20 item icons for my game, transparent pngs, consistent canvas size and padding, and batch-export them all",
+    "expected": [
+      "create-game-assets"
+    ],
+    "kind": "near-miss",
+    "notes": "near-miss for game-art-direction. near-miss: making the assets, which is the create-game-assets production pipeline, not the standard itself"
+  },
+  {
     "id": "game-feel.s1",
     "prompt": "combat in my beat em up feels weak. hits connect but nothing happens. what are the standard juice tricks and timings, like how many ms of hitstop, how much shake, flash frames, knockback",
     "expected": [
@@ -897,6 +933,222 @@
     ],
     "kind": "near-miss",
     "notes": "near-miss for visual-novel. near-miss: branching dialogue, not a VN"
+  },
+  {
+    "id": "cocos-animation.s1",
+    "prompt": "cocos creator tween question: my coin fly-to-counter tween throws an error after the popup closes early, something about the target being destroyed. i never stop tweens anywhere, whats the cleanup pattern, Tween.stopAllByTarget on destroy?",
+    "expected": [
+      "cocos-animation"
+    ],
+    "kind": "should",
+    "notes": "should-trigger cocos-animation. tween cleanup after node destroy"
+  },
+  {
+    "id": "cocos-animation.s2",
+    "prompt": "attack anim in cocos creator: the hit needs to land exactly on frame 12 of the animation clip, not on a timer i guessed. how do frame events work vs just waiting 0.4s in code and hoping it lines up",
+    "expected": [
+      "cocos-animation"
+    ],
+    "kind": "should",
+    "notes": "should-trigger cocos-animation. animation frame events over timers"
+  },
+  {
+    "id": "cocos-animation.s3",
+    "prompt": "dozens of spine characters on screen in my cocos game and memory blows up. they all use the same skeleton, should the SkeletonData be shared across instances? is there a bone count budget i should stay under",
+    "expected": [
+      "cocos-animation"
+    ],
+    "kind": "should",
+    "notes": "should-trigger cocos-animation. shared Spine SkeletonData and bone budget"
+  },
+  {
+    "id": "cocos-animation.nm",
+    "prompt": "how much hitstop and screen shake should a light slash have vs a boss slam? want the standard numbers, trauma values and flash limits, no code",
+    "expected": [
+      "game-feel"
+    ],
+    "kind": "near-miss",
+    "notes": "near-miss for cocos-animation. near-miss: motion-adjacent but asks for juice tier numbers, which game-feel owns"
+  },
+  {
+    "id": "cocos-build-publish.s1",
+    "prompt": "wechat mini game build from cocos creator 3.8 got rejected, main package is over the size limit. how do subpackages and asset bundles work there, and which texture compression settings help most",
+    "expected": [
+      "cocos-build-publish"
+    ],
+    "kind": "should",
+    "notes": "should-trigger cocos-build-publish. mini-game main-package limit and subpackages"
+  },
+  {
+    "id": "cocos-build-publish.s2",
+    "prompt": "cocos web-mobile build loads really slowly and sometimes shows a blank page on first open. what build settings control the first package size and how do i see what is actually inside the build",
+    "expected": [
+      "cocos-build-publish"
+    ],
+    "kind": "should",
+    "notes": "should-trigger cocos-build-publish. web build size and blank page"
+  },
+  {
+    "id": "cocos-build-publish.s3",
+    "prompt": "preparing a douyin mini game release from cocos creator 3.8: which build target options matter, per-platform texture compression, anything channel-specific to check before uploading the package",
+    "expected": [
+      "cocos-build-publish"
+    ],
+    "kind": "should",
+    "notes": "should-trigger cocos-build-publish. mini-game channel build settings"
+  },
+  {
+    "id": "cocos-build-publish.nm",
+    "prompt": "my cocos game is finished, now i want to ship the windows build on steam. how does the steamworks upload pipeline work, depots, build review, that whole process",
+    "expected": [
+      "steam-publish"
+    ],
+    "kind": "near-miss",
+    "notes": "near-miss for cocos-build-publish. near-miss: publishing, but the Steam store pipeline, not engine build settings"
+  },
+  {
+    "id": "cocos-nodes-scenes.s1",
+    "prompt": "cocos creator 3.8: spawning enemies from a prefab with instantiate works fine, but after i moved the prefab file inside the assets panel every reference to it broke. is that the .meta uuid thing? how do i move assets safely",
+    "expected": [
+      "cocos-nodes-scenes"
+    ],
+    "kind": "should",
+    "notes": "should-trigger cocos-nodes-scenes. prefab references and .meta discipline"
+  },
+  {
+    "id": "cocos-nodes-scenes.s2",
+    "prompt": "resources.load keeps returning null in cocos creator. the sprite is at assets/resources/sprites/hero and i pass the full path with the .png extension and the SpriteFrame type. what am i doing wrong",
+    "expected": [
+      "cocos-nodes-scenes"
+    ],
+    "kind": "should",
+    "notes": "should-trigger cocos-nodes-scenes. resources.load path rules, no extension"
+  },
+  {
+    "id": "cocos-nodes-scenes.s3",
+    "prompt": "need a scene transition in cocos creator: preload the battle scene while a loading bar fills, then switch with director.loadScene, and keep one persistent node holding player data across the scenes",
+    "expected": [
+      "cocos-nodes-scenes"
+    ],
+    "kind": "should",
+    "notes": "should-trigger cocos-nodes-scenes. scene preloading and transitions"
+  },
+  {
+    "id": "cocos-nodes-scenes.nm",
+    "prompt": "writing a player controller component in cocos creator typescript: @property for speed, read input every update, and the onEnable/onDisable pairing for listeners confuses me. where do i register what",
+    "expected": [
+      "cocos-typescript"
+    ],
+    "kind": "near-miss",
+    "notes": "near-miss for cocos-nodes-scenes. near-miss: component on a node, but the ask is component scripting, not structure"
+  },
+  {
+    "id": "cocos-physics2d.s1",
+    "prompt": "cocos creator physics2d: my player falls straight through the ground sometimes. dynamic rigidbody, box colliders on both, physics system enabled in project settings. onBeginContact never fires either",
+    "expected": [
+      "cocos-physics2d"
+    ],
+    "kind": "should",
+    "notes": "should-trigger cocos-physics2d. falling through floor and silent contact callbacks"
+  },
+  {
+    "id": "cocos-physics2d.s2",
+    "prompt": "in cocos physics2d, bullets should pass through each other but hit enemies, and enemies should not collide with each other. how do collision groups and the collision matrix actually work",
+    "expected": [
+      "cocos-physics2d"
+    ],
+    "kind": "should",
+    "notes": "should-trigger cocos-physics2d. collision groups and matrix"
+  },
+  {
+    "id": "cocos-physics2d.s3",
+    "prompt": "fast projectile tunnels through thin walls in my cocos 2d game. is there a rigidbody setting for that or do i check with a raycast along the movement path each step",
+    "expected": [
+      "cocos-physics2d"
+    ],
+    "kind": "should",
+    "notes": "should-trigger cocos-physics2d. tunneling and raycasts"
+  },
+  {
+    "id": "cocos-physics2d.nm",
+    "prompt": "my cocos platformer jump feels floaty and the fall is too slow. what gravity scale and jump impulse give a snappy jump, like 3 tiles high with a fast fall",
+    "expected": [
+      "physics-tuning"
+    ],
+    "kind": "near-miss",
+    "notes": "near-miss for cocos-physics2d. near-miss: same engine physics, but asks for feel numbers, which physics-tuning owns"
+  },
+  {
+    "id": "cocos-typescript.s1",
+    "prompt": "a @property field on my component does not show up in the inspector in cocos creator 3.8. class has @ccclass, the field is typed Node with @property(Node), other fields on the same class show fine",
+    "expected": [
+      "cocos-typescript"
+    ],
+    "kind": "should",
+    "notes": "should-trigger cocos-typescript. @property missing from Inspector"
+  },
+  {
+    "id": "cocos-typescript.s2",
+    "prompt": "in cocos creator, does onLoad of one component run before start of another on the same node? i need the exact lifecycle order, onLoad onEnable start update lateUpdate, and when it is safe to register node events",
+    "expected": [
+      "cocos-typescript"
+    ],
+    "kind": "should",
+    "notes": "should-trigger cocos-typescript. lifecycle callback order"
+  },
+  {
+    "id": "cocos-typescript.s3",
+    "prompt": "my touch handler keeps firing after the scene changes in cocos. i registered node.on(Node.EventType.TOUCH_END, ...) in onEnable and never removed it. is that the leak, and whats the correct pairing",
+    "expected": [
+      "cocos-typescript"
+    ],
+    "kind": "should",
+    "notes": "should-trigger cocos-typescript. node event registration pairing and leaks"
+  },
+  {
+    "id": "cocos-typescript.nm",
+    "prompt": "how do i structure this in cocos creator: a game manager that spawns enemy prefabs, preloads the battle scene and switches scenes with director.loadScene, art loaded from an asset bundle",
+    "expected": [
+      "cocos-nodes-scenes"
+    ],
+    "kind": "near-miss",
+    "notes": "near-miss for cocos-typescript. near-miss: happens in scripts, but the ask is prefab/scene/bundle structure"
+  },
+  {
+    "id": "cocos-ui.s1",
+    "prompt": "my cocos creator hud stretches on tall phones and buttons get cut off on notched screens. design resolution is 750x1334 with fit width on. how do Widget, SafeArea and the fit policy work together",
+    "expected": [
+      "cocos-ui"
+    ],
+    "kind": "should",
+    "notes": "should-trigger cocos-ui. design resolution, Widget and SafeArea"
+  },
+  {
+    "id": "cocos-ui.s2",
+    "prompt": "popup stack problem in cocos: while the settings popup is open, taps still click the buttons behind it on the main menu. how do i gate input so only the top panel in the stack gets touches",
+    "expected": [
+      "cocos-ui"
+    ],
+    "kind": "should",
+    "notes": "should-trigger cocos-ui. panel stacks and input gating"
+  },
+  {
+    "id": "cocos-ui.s3",
+    "prompt": "building a shop menu in cocos creator: scrollable grid of item cells that reuses nodes, a coin label that updates when the balance changes instead of every frame, buttons with proper pressed states",
+    "expected": [
+      "cocos-ui"
+    ],
+    "kind": "should",
+    "notes": "should-trigger cocos-ui. Layout grid and event-driven HUD updates"
+  },
+  {
+    "id": "cocos-ui.nm",
+    "prompt": "the shop popup in my cocos game just appears instantly and feels dead. i want it to scale in with a backOut ease and fade out on close, the motion side of it, not the layout",
+    "expected": [
+      "cocos-animation"
+    ],
+    "kind": "near-miss",
+    "notes": "near-miss for cocos-ui. near-miss: UI element, but the ask is panel motion, which cocos-animation owns"
   },
   {
     "id": "godot-2d-movement.s1",
